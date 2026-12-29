@@ -50,6 +50,7 @@ main h2{font-size:24px;font-weight:900;color:var(--ink);margin-top:4px}
 .tabs{display:flex;gap:2px;margin-top:18px;border-bottom:1px solid var(--line)}
 .tabs button{padding:9px 14px;font-size:14px;font-weight:700;color:var(--grey);border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--o)}
+.tabt{padding:9px 2px;font-size:14px;font-weight:900;color:var(--ink);border-bottom:3px solid var(--o);margin-bottom:-1px}
 .pane{padding:18px 2px;font-size:15px;line-height:1.8;color:var(--text)}
 .pane h3{font-size:15px;font-weight:900;color:var(--ink);margin:10px 0 2px}
 .pane ol{padding-left:20px;margin-bottom:6px}
@@ -158,12 +159,8 @@ aside.right{padding:26px 22px 26px 0}
     <div id="pageview" hidden></div>
     <div class="crumb" id="crumb"></div>
     <h2 id="title"></h2>
-    <div class="tabs" role="tablist">
-      <button class="on" data-tab="intro">單元介紹</button>
-      <button data-tab="script">旁白稿</button>
-    </div>
+    <div class="tabs"><span class="tabt">單元介紹</span></div>
     <div class="pane" id="pane-intro"></div>
-    <div class="pane" id="pane-script" hidden></div>
     <div class="navbtn"><button id="prev"></button><button id="next" class="nx"></button></div>
   </main>
   <aside class="right">
@@ -178,7 +175,6 @@ aside.right{padding:26px 22px 26px 0}
       <a class="dl" href="files/flow.png" download><span class="ic" style="background:#F29B1F;color:#1A1A1A">PNG</span><span><b>第二季製播流程圖</b><small>12 個步驟一張看完</small></span></a>
       <a class="dl" href="files/template.pptx" download><span class="ic" style="background:#C4502E">PPT</span><span><b>懶人包資訊圖表模板</b><small>1:1，21 頁可編輯圖表</small></span></a>
       <a class="dl" href="files/homework-1224.png" download><span class="ic" style="background:#0E958F">PNG</span><span><b>12/24 作業</b><small>主持組、剪輯組作業說明</small></span></a>
-      <a class="dl" href="files/narration.txt" download><span class="ic" style="background:#1A1A1A">TXT</span><span><b>影片旁白稿</b><small>8 支影片配音用，含每段秒數</small></span></a>
       <p class="note">訪綱公版放在共用雲端資料夾，請向主持組索取連結。</p>
     </div>
     <div class="box">
@@ -282,11 +278,6 @@ function go(i,fromHash){
   $('crumb').textContent=`${s.phase} · 單元 ${pad(cur+1)}`;
   $('title').textContent=s.t;
   $('pane-intro').innerHTML=s.scenes?s.scenes.filter(x=>x.type!=='title'&&x.type!=='next').map(x=>`<h3>${x.h||''}</h3>${x.body?`<p>${x.body.replace(/\n/g,'')}</p>`:''}${x.lines?`<p>${x.lines.join('<br>')}</p>`:''}${x.items?`<ol>${x.items.map(it=>`<li>${Array.isArray(it)?`<b>${it[0]}</b>：${it[1]}`:it}</li>`).join('')}</ol>`:''}${x.left?`<p>${x.left[0]}：${x.left[1]}；${x.right[0]}：${x.right[1]}</p>`:''}${x.src?`<p class="src">資料來源：${x.src}</p>`:''}`).join(''):'<p>這個單元以圖文呈現，請看上方的發布時程。</p>';
-  document.querySelector('[data-tab=script]').hidden=isPage;
-  if(isPage)document.querySelector('[data-tab=intro]').click();
-  const nar=narration(cur);
-  $('pane-script').innerHTML=`<table class="script">${nar.map(([t,x])=>`<tr><td>${t}</td><td>${x}</td></tr>`).join('')}</table><button class="copy" id="copyb">複製旁白稿</button>`;
-  $('copyb').onclick=async()=>{try{await navigator.clipboard.writeText(nar.map(([t,x])=>`${t}　${x}`).join('\n'));$('copyb').textContent='已複製'}catch(e){$('copyb').textContent='無法複製，請手動選取'}};
   $('info').innerHTML=`<dt>負責</dt><dd><span class="pill" style="background:${G.c};color:${G.ink}">${G.name}</span></dd><dt>階段</dt><dd>${s.phase}</dd><dt>流程步驟</dt><dd>${s.steps.join('、')}</dd><dt>形式</dt><dd>${isPage?'圖文':'影片 '+fmt(dur(s))}</dd><dt>下一單元</dt><dd>${N?N.t:'—'}</dd>`;
   $('prev').disabled=!Pv;$('prev').innerHTML=Pv?`<small>上一個單元</small>← ${pad(cur)} ${Pv.t}`:'<small>上一個單元</small>—';
   $('next').disabled=!N;$('next').innerHTML=N?`<small>下一個單元</small>${pad(cur+2)} ${N.t} →`:'<small>下一個單元</small>已是最後一個';
@@ -297,7 +288,6 @@ $('vid').addEventListener('ended',()=>complete(cur));
 $('mark').onclick=()=>{if(done[cur]){delete done[cur];store.set('iph-course-done',done);refresh()}else complete(cur)};
 $('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
 $('menu').onclick=()=>$('left').classList.toggle('open');
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('pane-intro').hidden=b.dataset.tab!=='intro';$('pane-script').hidden=b.dataset.tab!=='script'});
 function fromHash(){const m=location.hash.match(/^#step-(\d+)$/);go(m?+m[1]-1:0,true)}
 addEventListener('hashchange',fromHash);fromHash();
 renderUser();
