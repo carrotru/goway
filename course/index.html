@@ -301,7 +301,8 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.que
 function fromHash(){const m=location.hash.match(/^#step-(\d+)$/);go(m?+m[1]-1:0,true)}
 addEventListener('hashchange',fromHash);fromHash();
 renderUser();
-if(!user||(CFG.googleClientId&&!tokenOk()))openGate();else syncProgress();
+if(CFG.requireLogin===false){/* 不需登入：進度只存在這台裝置 */}
+else if(!user||(CFG.googleClientId&&!tokenOk()))openGate();else syncProgress();
 </script>
 </body>
 </html>
