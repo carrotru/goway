@@ -1,6 +1,6 @@
 // Course content. Each lesson covers one or more of the 12 production steps (steps:[...]).
 // kind:'page' = shown as a page on the site, no video.
-const GROUPS = {host:{name:'主持組', c:'#F29B1F', ink:'#1A1A1A'}, edit:{name:'剪輯組', c:'#0E958F', ink:'#FFFFFF'}, hr:{name:'鴻儒', c:'#1A1A1A', ink:'#FFFFFF'}};
+const GROUPS = {host:{name:'主持組', c:'#F29B1F', ink:'#1A1A1A'}, edit:{name:'剪輯組', c:'#0E958F', ink:'#FFFFFF'}, hr:{name:'鴻儒', c:'#000000', ink:'#FFFFFF'}};
 const SRC_NEWS = 'Potter, D. (2006).《獨立新聞工作手冊》。美國國務院國際資訊局。';
 const LESSONS = [
  {t:'選題企劃', g:'host', phase:'前製', steps:[1,2], scenes:[
@@ -115,7 +115,7 @@ const LESSONS = [
     say:'第一步，打開鴻儒處理好的檔案，裡面已經有正片和字幕，但字幕還沒校對。接著按 Command 加 N 新增序列，Windows 是 Control 加 N，尺寸設成一零八零乘一九二零的直式。'},
    {type:'nle', app:'Premiere Pro', act:'mark', dur:14, step:'2 / 6', h:'放入段落', desc:'在正片序列上按 I 標記入點、O 標記出點，複製這一段，貼到直式序列。', keys:[['I','入點'],['O','出點'],['⌘C ／ ⌘V','複製／貼上']],
     say:'第二步，在正片的序列上找到想要的段落，按 I 標記入點、按 O 標記出點，複製這一段，再貼到直式序列裡。'},
-   {type:'nle', app:'Premiere Pro', act:'scale', dur:14, step:'3 / 6', h:'調整直式構圖', desc:'橫式畫面放進直式序列後，到「效果控制」面板調整「縮放」和「位置」，讓講話的人在畫面中間。', menu:'效果控制 → 縮放、位置', keys:[],
+   {type:'nle', app:'Premiere Pro', act:'scale', dur:14, step:'3 / 6', h:'調整直式構圖', desc:'橫式畫面放進直式序列後，到「效果控制」面板調整「縮放」和「位置」，讓講話的人在畫面中間。', menu:'效果控制面板：縮放、位置', keys:[],
     say:'第三步，橫式畫面放進直式序列後，兩邊會被裁掉。到效果控制面板調整縮放和位置，讓講話的人留在畫面中間；換人講話時，記得跟著調整。'},
    {type:'nle', app:'Premiere Pro', act:'cut', dur:16, step:'4 / 6', h:'切開、波紋刪除', desc:'把播放頭移到多餘的地方前後，各按一次 ⌘K 切開；點選那一段，按 Shift+Delete 刪掉並補上空隙。', keys:[['⌘K','切開（Windows：Ctrl+K）'],['Shift+Delete','波紋刪除（Mac 筆電：fn+Shift+Delete）']],
     say:'第四步，把播放頭移到多餘的地方前後，各按一次 Command 加 K 切開，Windows 是 Control 加 K。點選那一段，按 Shift 加 Delete 波紋刪除，後面的片段會補上空隙；Mac 筆電要按 fn 加 Shift 加 Delete。'},
