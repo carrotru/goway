@@ -37,3 +37,14 @@
 4. 等 1–2 分鐘，網址會是 `https://<你的帳號>.github.io/<repo 名稱>/`。
 
 也可以直接在電腦上雙擊 `index.html` 用瀏覽器打開。
+
+
+---
+
+## 第二季製播流程課程（`course/`）
+
+網址：`https://carrotru.github.io/goway/course/`
+
+- 9 個單元：8 支動態圖文影片＋1 頁「上架與發布時程」
+- 單元內容、旁白稿都寫在 `course/content.js`
+- 影片在 `course/videos/`，課程資料在 `course/files/`
